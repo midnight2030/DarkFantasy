@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowRight, Menu, X, ChevronRight, BookOpen, Users, Map, ScrollText, Archive } from 'lucide-react';
+import { ArrowRight, Menu, X, ChevronRight, BookOpen, Users, Map, ScrollText, ClipboardList, Scale } from 'lucide-react';
 import './style.css';
 
 const sections = {
   world: { label: '세계관', en: 'THE WORLD', icon: BookOpen, intro: '검은 태양 아래 무너져 내린 세계의 기원과 오래된 역사.', entries: ['세계의 기원', '검은 태양', '역사의 단편', '마법과 심연', '종족과 존재'] },
-  people: { label: '인물', en: 'CHARACTERS', icon: Users, intro: '저마다의 욕망과 저주를 품고 살아가는 이들의 기록.', entries: ['주요 인물', '마법사', '왕과 귀족', '이단자와 추방자', '기록되지 않은 자'] },
   regions: { label: '지역', en: 'REGIONS', icon: Map, intro: '폐허가 된 왕국과 잊힌 성소, 아직 이름 붙지 않은 땅.', entries: ['멸망한 왕도', '잿빛 황야', '검은 숲', '침묵의 성소', '심연의 경계'] },
+  people: { label: '인물', en: 'CHARACTERS', icon: Users, intro: '저마다의 욕망과 저주를 품고 살아가는 이들의 기록.', entries: ['주요 인물', '마법사', '왕과 귀족', '이단자와 추방자', '기록되지 않은 자'] },
   stories: { label: '이야기', en: 'CHRONICLES', icon: ScrollText, intro: '세계 곳곳에 흩어진 비극과 전설, 아직 끝나지 않은 이야기.', entries: ['오래된 전설', '몰락의 기록', '금서의 단편', '생존자의 증언'] },
-  archive: { label: '자료관', en: 'ARCHIVE', icon: Archive, intro: '세계의 이해를 돕는 문서와 흔적을 보관합니다.', entries: ['문헌과 기록', '상징과 문장', '유물 도감', '기타 자료'] }
+  roster: { label: '명부', en: 'THE REGISTER', icon: ClipboardList, intro: '이 세계에 이름을 남긴 존재들의 명부.', entries: ['인물 명부', '가문과 혈통', '세력과 집단', '생사 불명자'] },
+  rules: { label: '규칙', en: 'THE LAWS', icon: Scale, intro: '이 세계를 움직이는 질서와 금기, 그리고 오래된 법칙.', entries: ['세계의 법칙', '마법의 대가', '금기와 맹약', '세력 간 규율'] }
 };
 
 function App() {
@@ -25,7 +26,7 @@ function App() {
       <nav className={mobileOpen ? 'main-nav open' : 'main-nav'} aria-label="주요 메뉴">
         {Object.entries(sections).map(([key, item]) => <button key={key} className={active === key ? 'nav-link active' : 'nav-link'} onClick={() => navigate(key)}>{item.label}</button>)}
       </nav>
-      <button className="login-button" onClick={() => navigate('archive')}>로그인</button>
+      <button className="login-button" onClick={() => navigate('roster')}>로그인</button>
       <button className="mobile-menu" onClick={() => setMobileOpen(!mobileOpen)} aria-label="메뉴 열기">{mobileOpen ? <X/> : <Menu/>}</button>
     </header>
     <main>
