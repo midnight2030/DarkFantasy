@@ -21,7 +21,7 @@ function App() {
   return <div className="site-shell">
     <header className="topbar">
       <button className="brand" onClick={() => navigate('home')} aria-label="닼판 홈">
-        <span className="brand-name">닼판</span><span className="brand-sub">D A R K&nbsp; F A N T A S Y</span>
+        <img className="brand-logo" src="https://raw.githubusercontent.com/midnight2030/DarkFantasy/main/muksirok-logo.webp" alt="묵시록" />
       </button>
       <nav className={mobileOpen ? 'main-nav open' : 'main-nav'} aria-label="주요 메뉴">
         {Object.entries(sections).map(([key, item]) => <button key={key} className={active === key ? 'nav-link active' : 'nav-link'} onClick={() => navigate(key)}>{item.label}</button>)}
