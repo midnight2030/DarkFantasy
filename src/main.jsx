@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowDown, ArrowRight, Menu, X, ChevronRight, BookOpen, Users, Map, ScrollText, Archive } from 'lucide-react';
+import { ChevronsDown, ArrowRight, Menu, X, ChevronRight, BookOpen, Users, Map, ScrollText, Archive } from 'lucide-react';
 import './style.css';
 
 const sections = {
@@ -35,13 +35,12 @@ function App() {
         </div>
         <div className="hero-vignette"/>
         <div className="hero-copy">
-          <p className="hero-overline"><span/> THE WORLD AFTER THE FALL <span/></p>
-          <h1>검은 태양이<br/>떠오른 세계</h1>
+          <h1>검은 태양이 떠오른 세계</h1>
           <div className="ornament">◇</div>
           <p className="hero-description">빛이 사라지고, 세상은 서서히 무너져 갔다.</p>
           <button className="hero-button" onClick={() => navigate('world')}>세계관 읽기 <ChevronRight size={15}/></button>
         </div>
-        <div className="hero-bottom"><span>DAKPAN / WORLD ARCHIVE</span><span>모든 기록은 어둠 속에서 시작된다</span><span className="scroll-cue"><ArrowDown size={14}/> SCROLL</span></div>
+        <div className="scroll-indicator" aria-hidden="true"><ChevronsDown size={30} strokeWidth={1}/></div>
       </section> : <section className="archive-view view-enter">
         <div className="archive-backdrop"/>
         <div className="breadcrumb"><button onClick={() => navigate('home')}>닼판</button><ChevronRight size={12}/><span>{current.en}</span>{entry && <><ChevronRight size={12}/><span>{entry}</span></>}</div>
