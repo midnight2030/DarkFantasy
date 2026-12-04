@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ChevronsDown, ArrowRight, Menu, X, ChevronRight, BookOpen, Users, Map, ScrollText, Archive } from 'lucide-react';
+import { ArrowRight, Menu, X, ChevronRight, BookOpen, Users, Map, ScrollText, Archive } from 'lucide-react';
 import './style.css';
 
 const sections = {
@@ -40,7 +40,6 @@ function App() {
           <p className="hero-description">빛이 사라지고, 세상은 서서히 무너져 갔다.</p>
           <button className="hero-button" onClick={() => navigate('world')}>세계관 읽기 <ChevronRight size={15}/></button>
         </div>
-        <div className="scroll-indicator" aria-hidden="true"><ChevronsDown size={30} strokeWidth={1}/></div>
       </section> : <section className="archive-view view-enter">
         <div className="archive-backdrop"/>
         <div className="breadcrumb"><button onClick={() => navigate('home')}>닼판</button><ChevronRight size={12}/><span>{current.en}</span>{entry && <><ChevronRight size={12}/><span>{entry}</span></>}</div>
