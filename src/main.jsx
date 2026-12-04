@@ -20,7 +20,7 @@ function App() {
   const navigate = (key) => { setActive(key); setEntry(null); setMobileOpen(false); };
   return <div className="site-shell">
     <header className="topbar">
-      <button className="brand" onClick={() => navigate('home')} aria-label="닼판 홈">
+      <button className="brand" onClick={() => navigate('home')} aria-label="묵시록 홈">
         <img className="brand-logo" src="https://raw.githubusercontent.com/midnight2030/DarkFantasy/main/muksirok-logo.webp" alt="묵시록" />
       </button>
       <nav className={mobileOpen ? 'main-nav open' : 'main-nav'} aria-label="주요 메뉴">
@@ -43,12 +43,12 @@ function App() {
         </div>
       </section> : <section className="archive-view view-enter">
         <div className="archive-backdrop"/>
-        <div className="breadcrumb"><button onClick={() => navigate('home')}>닼판</button><ChevronRight size={12}/><span>{current.en}</span>{entry && <><ChevronRight size={12}/><span>{entry}</span></>}</div>
+        <div className="breadcrumb"><button onClick={() => navigate('home')}>묵시록</button><ChevronRight size={12}/><span>{current.en}</span>{entry && <><ChevronRight size={12}/><span>{entry}</span></>}</div>
         <div className="section-heading"><div><p className="section-kicker">{current.en} / RECORDS</p><h1>{entry || current.label}</h1><p>{entry ? '이 기록은 아직 봉인되어 있거나 기록관의 검토를 기다리고 있습니다.' : current.intro}</p></div><div className="section-sigil">{React.createElement(current.icon,{size:30,strokeWidth:1})}</div></div>
         {!entry ? <div className="entry-grid">{current.entries.map((name,index)=><button className="entry-card" key={name} onClick={()=>setEntry(name)}><span>RECORD / {String(index+1).padStart(2,'0')}</span><strong>{name}</strong><small>기록 열람 <ArrowRight size={13}/></small></button>)}</div> : <div className="empty-record"><span>RECORD UNDER PRESERVATION</span><h2>아직 기록이 작성되지 않았습니다.</h2><p>이 항목의 내용은 추후 세계관 기록과 함께 추가됩니다.</p><button onClick={()=>setEntry(null)}>목록으로 돌아가기</button></div>}
       </section>}
     </main>
-    {active !== 'home' && <footer className="site-footer"><span>© DAKPAN — DARK FANTASY</span><span>THE SUN HAS FORGOTTEN US.</span><span>기록은 계속된다.</span></footer>}
+    {active !== 'home' && <footer className="site-footer"><span>© MUKSIROK — DARK FANTASY</span><span>THE SUN HAS FORGOTTEN US.</span><span>기록은 계속된다.</span></footer>}
   </div>;
 }
 createRoot(document.getElementById('root')).render(<App />);
